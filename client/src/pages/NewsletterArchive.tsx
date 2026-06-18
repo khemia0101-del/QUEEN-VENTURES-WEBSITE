@@ -30,7 +30,7 @@ export default function NewsletterArchivePage() {
                 <img src={APP_LOGO} alt="Queen Ventures" className="h-10 w-10" />
                 <div>
                   <div className="font-bold text-lg text-foreground">Queen Ventures</div>
-                  <div className="text-xs text-muted-foreground">Community Development Association</div>
+                  <div className="text-xs text-muted-foreground">A 501(c)(3) Nonprofit Organization</div>
                 </div>
               </div>
             </Link>

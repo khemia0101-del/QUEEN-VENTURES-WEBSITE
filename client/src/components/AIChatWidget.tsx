@@ -95,7 +95,7 @@ export function AIChatWidget() {
                   <div className="text-center py-8 text-muted-foreground">
                     <MessageCircle className="h-12 w-12 mx-auto mb-3 opacity-20" />
                     <p className="text-sm">
-                      Hi! I'm here to help you learn about Queen Ventures, Mission Forward, and Grantflow.
+                      Hi! I'm here to help you learn about Queen Ventures and the Mission Forward program.
                       <br />
                       What would you like to know?
                     </p>

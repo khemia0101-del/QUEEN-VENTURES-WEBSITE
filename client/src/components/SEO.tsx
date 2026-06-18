@@ -10,9 +10,9 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = "Queen Ventures - Foster Youth & Veteran Tech Training",
-  description = "Nonprofit providing housing, AI training, and career pathways to foster youth and veterans through the Mission Forward program.",
-  keywords = "foster youth, veterans, technology training, housing, nonprofit, career development",
+  title = "Queen Ventures — A 501(c)(3) Nonprofit",
+  description = "Queen Ventures is a 501(c)(3) nonprofit helping aging-out foster youth and transitioning veterans access housing stability, AI workforce training, mentorship, and career pathways through a 180-day transitional support program.",
+  keywords = "foster youth, transitioning veterans, AI workforce training, transitional housing, nonprofit, mentorship, economic mobility, 501(c)(3)",
   ogImage = "/images/logo.png",
   ogType = "website",
   canonical,

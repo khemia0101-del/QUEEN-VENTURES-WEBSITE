@@ -3,12 +3,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { APP_LOGO } from "@/const";
+import { SiteLayout } from "@/components/SiteLayout";
+import { PageHero } from "@/components/PageHero";
+import { ORG } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, Heart } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Link } from "wouter";
 
 const PRESET_AMOUNTS = [25, 50, 100, 250, 500, 1000];
 
@@ -55,44 +55,18 @@ export default function DonatePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 to-secondary/5">
-      {/* Navigation */}
-      <nav className="border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="container">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/">
-              <div className="flex items-center gap-3 cursor-pointer">
-                <img src={APP_LOGO} alt="Queen Ventures" className="h-10 w-10" />
-                <div>
-                  <div className="font-bold text-lg text-foreground">Queen Ventures</div>
-                  <div className="text-xs text-muted-foreground">Community Development Association</div>
-                </div>
-              </div>
-            </Link>
-            <Link href="/">
-              <div className="flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors cursor-pointer">
-                <ArrowLeft className="h-4 w-4" />
-                Back to Home
-              </div>
-            </Link>
-          </div>
-        </div>
-      </nav>
+    <SiteLayout
+      title="Donate — Queen Ventures"
+      description="Support Queen Ventures, a 501(c)(3) nonprofit providing transitional housing, AI workforce training, and mentorship to foster youth and veterans. All donations are tax-deductible."
+    >
+      <PageHero
+        eyebrow="Donate"
+        title="Support Our Mission"
+        description="Your tax-deductible donation helps us provide transitional housing, AI workforce training, and mentorship to aging-out foster youth and transitioning veterans through the Mission Forward program."
+      />
 
       {/* Main Content */}
-      <div className="container py-12 md:py-20">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-6">
-            <Heart className="h-8 w-8 text-primary" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Support Our Mission
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Your donation helps us provide stable housing and technology training to foster youth and veterans through the Mission Forward program.
-          </p>
-        </div>
-
+      <div className="container py-16 md:py-20">
         <Card className="max-w-2xl mx-auto">
           <CardHeader>
             <CardTitle className="text-2xl">Make a Donation</CardTitle>
@@ -237,6 +211,6 @@ export default function DonatePage() {
           </div>
         </div>
       </div>
-    </div>
+    </SiteLayout>
   );
 }

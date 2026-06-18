@@ -48,7 +48,7 @@ export function NewsletterSignup() {
           Stay Updated
         </h3>
         <p className="text-muted-foreground mb-6">
-          Subscribe to our newsletter for updates on Mission Forward, Grantflow, and our community impact.
+          Subscribe to our newsletter for updates on Mission Forward, our programs, and our community impact.
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
