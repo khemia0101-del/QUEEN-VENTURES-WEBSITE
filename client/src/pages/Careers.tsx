@@ -4,12 +4,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { APP_LOGO } from "@/const";
 import { ArrowRight, Briefcase, Users, Target, Zap, Mail, Menu, X, Heart } from "lucide-react";
 import { Link } from "wouter";
+import { SEO } from "@/components/SEO";
 
 export default function CareersPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen">
+      <SEO
+        title="Careers at Queen Ventures | Join Our Nonprofit Team"
+        description="Explore mission-driven career opportunities supporting aging-out foster youth and veterans through housing, financial capability, and workforce development."
+        canonical="https://queenventures.org/careers"
+      />
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
         <div className="container">

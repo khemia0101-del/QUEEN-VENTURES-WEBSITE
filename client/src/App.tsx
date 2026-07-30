@@ -1,39 +1,43 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
+import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { ScrollToTop } from "./components/ScrollToTop";
 import HomePage from "./pages/Home";
-import MissionForwardApplyPage from "./pages/MissionForwardApply";
-import GrantflowWaitlistPage from "./pages/GrantflowWaitlist";
-import DonatePage from "./pages/Donate";
-import DonateSuccessPage from "./pages/DonateSuccess";
-import NewsletterArchivePage from "./pages/NewsletterArchive";
-import NewsletterDetailPage from "./pages/NewsletterDetail";
-import RentalsPage from "./pages/Rentals";
-import CareersPage from "./pages/Careers";
+
+const MissionForwardApplyPage = lazy(() => import("./pages/MissionForwardApply"));
+const GrantflowWaitlistPage = lazy(() => import("./pages/GrantflowWaitlist"));
+const DonatePage = lazy(() => import("./pages/Donate"));
+const DonateSuccessPage = lazy(() => import("./pages/DonateSuccess"));
+const NewsletterArchivePage = lazy(() => import("./pages/NewsletterArchive"));
+const NewsletterDetailPage = lazy(() => import("./pages/NewsletterDetail"));
+const RentalsPage = lazy(() => import("./pages/Rentals"));
+const CareersPage = lazy(() => import("./pages/Careers"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <>
       <ScrollToTop />
-      <Switch>
-      <Route path={"/"} component={HomePage} />
-      <Route path={"/mission-forward/apply"} component={MissionForwardApplyPage} />
-      <Route path={"/grantflow/waitlist"} component={GrantflowWaitlistPage} />
-      <Route path={"/donate"} component={DonatePage} />
-      <Route path={"/donate/success"} component={DonateSuccessPage} />
-      <Route path={"/newsletter"} component={NewsletterArchivePage} />
-      <Route path={"/newsletter/:id"} component={NewsletterDetailPage} />
-      <Route path={"/rentals"} component={RentalsPage} />
-      <Route path={"/careers"} component={CareersPage} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-      </Switch>
+      <Suspense fallback={<div className="min-h-screen bg-background" aria-label="Loading page" />}>
+        <Switch>
+          <Route path={"/"} component={HomePage} />
+          <Route path={"/mission-forward/apply"} component={MissionForwardApplyPage} />
+          <Route path={"/grantflow/waitlist"} component={GrantflowWaitlistPage} />
+          <Route path={"/donate"} component={DonatePage} />
+          <Route path={"/donate/success"} component={DonateSuccessPage} />
+          <Route path={"/newsletter"} component={NewsletterArchivePage} />
+          <Route path={"/newsletter/:id"} component={NewsletterDetailPage} />
+          <Route path={"/rentals"} component={RentalsPage} />
+          <Route path={"/careers"} component={CareersPage} />
+          <Route path={"/404"} component={NotFound} />
+          {/* Final fallback route */}
+          <Route component={NotFound} />
+        </Switch>
+      </Suspense>
     </>
   );
 }

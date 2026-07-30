@@ -1,10 +1,16 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Mail } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 export default function Rentals() {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Housing Support Inquiry | Queen Ventures"
+        description="Contact Queen Ventures about housing support connected to our nonprofit programs for aging-out foster youth and veterans."
+        canonical="https://queenventures.org/rentals"
+      />
       <header className="bg-primary text-primary-foreground py-4 sticky top-0 z-50 shadow-md">
         <div className="container">
           <div className="flex items-center justify-between">

@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { APP_LOGO } from "@/const";
 import { trpc } from "@/lib/trpc";
+import { SEO } from "@/components/SEO";
 import { ArrowLeft, Heart } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -56,6 +57,11 @@ export default function DonatePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 to-secondary/5">
+      <SEO
+        title="Donate to Queen Ventures | Support Foster Youth and Veterans"
+        description="Support Queen Ventures, a 501(c)(3) public charity providing housing stability, financial capability education, and applied workforce training for aging-out foster youth and veterans."
+        canonical="https://queenventures.org/donate"
+      />
       {/* Navigation */}
       <nav className="border-b border-border bg-background/80 backdrop-blur-md">
         <div className="container">
