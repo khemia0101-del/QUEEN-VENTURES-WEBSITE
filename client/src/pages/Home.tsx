@@ -4,7 +4,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { APP_LOGO } from "@/const";
 import { ArrowRight, Building2, Crown, GraduationCap, Heart, Home, Rocket, Sparkles, Target, Users, Facebook, Twitter, Linkedin, Instagram, Menu, X, Mail, Newspaper, Calendar } from "lucide-react";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { AIChatWidget } from "@/components/AIChatWidget";
 import { SEO } from "@/components/SEO";
 import { StructuredData } from "@/components/StructuredData";
 import { Link } from "wouter";
@@ -16,7 +15,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
-      <SEO />
+      <SEO canonical="https://queenventures.org/" />
       <StructuredData />
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
@@ -36,7 +35,7 @@ export default function HomePage() {
             <nav className="hidden md:flex items-center gap-8">
               <a href="#about" className="text-sm font-medium text-foreground hover:text-primary transition-colors">About</a>
               <a href="#mission-forward" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Mission Forward</a>
-              <a href="#grantflow" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Grantflow</a>
+              <a href="#impact" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Impact</a>
               <Link href="/newsletter">
                 <span className="text-sm font-medium text-foreground hover:text-primary transition-colors cursor-pointer">Newsletter</span>
               </Link>
@@ -86,11 +85,11 @@ export default function HomePage() {
                 Mission Forward
               </a>
               <a 
-                href="#grantflow" 
+                href="#impact"
                 className="block py-3 px-4 text-base font-medium text-foreground hover:bg-muted rounded-lg transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Grantflow
+                Impact
               </a>
               <Link href="/newsletter">
                 <span 
@@ -136,15 +135,8 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: 'url(/images/hero-background.png)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/80 to-primary/70"></div>
+        <div className="absolute inset-0 z-0 bg-gradient-to-br from-primary via-primary/95 to-emerald-900">
+          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_80%_20%,white,transparent_32%)]"></div>
         </div>
         
         <div className="container relative z-10">
@@ -237,12 +229,13 @@ export default function HomePage() {
             </Card>
           </div>
 
-          <div className="bg-muted rounded-2xl p-8 md:p-12">
+          <div id="impact" className="bg-muted rounded-2xl p-8 md:p-12 scroll-mt-24">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
-                <h3 className="text-3xl font-bold text-foreground mb-4">Our Impact</h3>
+                <div className="text-sm font-semibold uppercase tracking-wide text-primary mb-2">Updated July 2026</div>
+                <h3 className="text-3xl font-bold text-foreground mb-4">How We Create Impact</h3>
                 <p className="text-muted-foreground mb-6">
-                  Established in May 2023, Queen Ventures operates nationally with a current focus on the Atlanta metropolitan area. Building on a foundation of housing and financial literacy, we are actively reskilling our participants for the AI-enabled workforce—providing hands-on training in AI agents, workflow automation, and practical implementation for businesses and nonprofits. We provide all services at no cost to participants, funded through grants, donations, and strategic partnerships.
+                  Established in May 2023, Queen Ventures operates nationally with a current focus on the Atlanta metropolitan area. We pair housing and financial capability support with hands-on training in AI tools, workflow automation, and practical implementation for businesses and nonprofits. Participant services are provided at no cost and supported through grants, donations, and mission-aligned partnerships.
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
@@ -260,7 +253,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className="font-semibold text-foreground">Condo Conversion Projects</div>
-                      <div className="text-sm text-muted-foreground">Converting at least 25% of renters into homeowners</div>
+                      <div className="text-sm text-muted-foreground">Building realistic pathways from renting toward homeownership</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -317,7 +310,9 @@ export default function HomePage() {
             <div>
               <img 
                 src="/images/mentorship.jpg" 
-                alt="Veteran-Foster Youth Mentorship" 
+                alt="Mentor supporting a Mission Forward participant during career training"
+                loading="lazy"
+                decoding="async"
                 className="rounded-2xl shadow-2xl w-full h-auto"
               />
             </div>
@@ -380,7 +375,7 @@ export default function HomePage() {
                 <CardContent className="space-y-3">
                   <div className="flex items-start gap-2">
                     <span className="text-primary mt-1">▸</span>
-                    <span className="text-sm">Immediate move-in to safe, affordable housing</span>
+                    <span className="text-sm">Housing placement and stabilization support, subject to eligibility and availability</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-primary mt-1">▸</span>
@@ -423,11 +418,11 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-secondary-foreground mt-1">▸</span>
-                    <span className="text-sm">Paid AI consulting projects ($8K-$12K earnings)</span>
+                    <span className="text-sm">Paid project opportunities when client work is available</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-secondary-foreground mt-1">▸</span>
-                    <span className="text-sm">Job placement with partner employers ($60K-$100K+ salaries)</span>
+                    <span className="text-sm">Job-search preparation and introductions to partner employers</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-secondary-foreground mt-1">▸</span>
@@ -435,11 +430,26 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-secondary-foreground mt-1">▸</span>
-                    <span className="text-sm">Seed funding pitch opportunities (up to $25K)</span>
+                    <span className="text-sm">Business planning and preparation for potential funding opportunities</span>
                   </div>
                 </CardContent>
               </Card>
             </div>
+            <p className="text-sm text-muted-foreground text-center mt-6 md:col-span-2">
+              Participation, housing placement, paid projects, employment, and funding outcomes depend on eligibility, availability, performance, and partner opportunities; individual results are not guaranteed.
+            </p>
+          </div>
+
+          <div className="text-center mb-16">
+            <p className="text-lg text-muted-foreground mb-6">
+              Are you an aging-out foster youth or veteran seeking housing stability and an applied career pathway? Tell us about your goals and our team will follow up about eligibility and next steps.
+            </p>
+            <Link href="/mission-forward/apply">
+              <Button size="lg" className="bg-primary text-primary-foreground">
+                Apply to Mission Forward
+                <ArrowRight className="h-5 w-5 ml-2" />
+              </Button>
+            </Link>
           </div>
 
           <div className="mb-12">
@@ -447,8 +457,10 @@ export default function HomePage() {
             <div className="grid md:grid-cols-3 gap-6">
               <div className="relative rounded-2xl overflow-hidden shadow-lg">
                 <img 
-                  src="/images/property-hawaii.png" 
-                  alt="Luxury Beachfront Property - Hawaii" 
+                  src="/images/property-hawaii.jpg"
+                  alt="Queen Ventures housing property in Hawaii"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-64 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
@@ -461,8 +473,10 @@ export default function HomePage() {
 
               <div className="relative rounded-2xl overflow-hidden shadow-lg">
                 <img 
-                  src="/images/property-georgia.jpeg" 
-                  alt="Multi-Unit Residential Building - Georgia" 
+                  src="/images/property-georgia.jpg"
+                  alt="Queen Ventures multi-unit community housing property in Georgia"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-64 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
@@ -475,8 +489,10 @@ export default function HomePage() {
 
               <div className="relative rounded-2xl overflow-hidden shadow-lg">
                 <img 
-                  src="/images/property-family.png" 
-                  alt="Residential Home with Amenities" 
+                  src="/images/property-family.jpg"
+                  alt="Queen Ventures family residence used for stable housing"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-64 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
@@ -494,13 +510,15 @@ export default function HomePage() {
             <div className="relative rounded-2xl overflow-hidden">
               <img 
                 src="/images/tech-training.jpg" 
-                alt="Technology Training" 
+                alt="Hands-on technology and workforce training"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex items-end">
                 <div className="p-6 text-white">
                   <h4 className="text-2xl font-bold mb-2">Dual Career Pathways</h4>
-                  <p className="text-white/90">Launch a seed-funded tech business OR secure a high-paying tech career — or pursue both simultaneously for maximum wealth building.</p>
+                  <p className="text-white/90">Prepare to pursue a technology business, a technology career, or a combination of both through practical training and individualized planning.</p>
                 </div>
               </div>
             </div>
@@ -508,13 +526,15 @@ export default function HomePage() {
             <div className="relative rounded-2xl overflow-hidden">
               <img 
                 src="/images/ai-classroom.jpg" 
-                alt="AI Classroom" 
+                alt="Applied AI classroom training"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 to-transparent flex items-end">
                 <div className="p-6">
                   <h4 className="text-2xl font-bold mb-2 text-secondary-foreground">Earn While You Learn</h4>
-                  <p className="text-secondary-foreground/90">Participants work on paid AI consulting projects during training, earning $8K-$12K while building real-world experience and professional references.</p>
+                  <p className="text-secondary-foreground/90">When client work is available, participants may contribute to paid projects while building real-world experience and professional references.</p>
                 </div>
               </div>
             </div>
@@ -536,7 +556,7 @@ export default function HomePage() {
               Grantflow
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              The future of grant management is here. Fully automated grant identification and submission software designed to maximize funding opportunities for nonprofits.
+              Grantflow is a mission-aligned initiative in development to help nonprofits spend less time on grant administration and more time serving their communities.
             </p>
           </div>
 
@@ -545,6 +565,8 @@ export default function HomePage() {
               <img 
                 src="/images/grantflow-preview.jpg" 
                 alt="Grantflow Software Preview" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/50 to-transparent flex items-end">
@@ -555,7 +577,7 @@ export default function HomePage() {
                   </div>
                   <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Revolutionizing Grant Management</h3>
                   <p className="text-lg text-muted-foreground max-w-2xl">
-                    Grantflow uses advanced AI to automatically identify relevant grant opportunities, prepare applications, and submit them on your behalf — saving countless hours and maximizing your funding potential.
+                    Grantflow is being designed to help nonprofits identify relevant opportunities, prepare stronger applications, track deadlines, and manage follow-up from one place.
                   </p>
                 </div>
               </div>
@@ -736,27 +758,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* AI Chat Widget */}
-      <AIChatWidget />
-
       {/* Footer */}
       <footer className="bg-foreground text-background py-12">
         <div className="container">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="grid gap-8 md:grid-cols-3 items-start">
             <div className="flex items-center gap-3">
               <img src={APP_LOGO} alt="Queen Ventures" className="h-10 w-10 brightness-0 invert" />
               <div>
                 <div className="font-bold text-lg">Queen Ventures</div>
-                <div className="text-sm text-background/70">Community Development Association</div>
+                <div className="text-sm text-background/70">501(c)(3) Public Charity</div>
               </div>
             </div>
-            <div className="text-sm text-background/70 text-center md:text-right">
-              © 2023-2025 Queen Ventures. All rights reserved. | 501(c)(3) Nonprofit Organization
-              <br className="md:hidden" />
-              <span className="hidden md:inline"> | </span>
-              <a href="/rentals" className="text-background/50 hover:text-background/70 transition-colors">
-                Housing Application
-              </a>
+            <nav aria-label="Footer navigation" className="text-sm text-background/70 space-y-2">
+              <a href="#about" className="block hover:text-background">About</a>
+              <a href="#mission-forward" className="block hover:text-background">Programs</a>
+              <a href="#impact" className="block hover:text-background">Impact</a>
+              <Link href="/newsletter"><span className="block hover:text-background cursor-pointer">News</span></Link>
+              <Link href="/rentals"><span className="block hover:text-background cursor-pointer">Housing Application</span></Link>
+              <Link href="/donate"><span className="block hover:text-background cursor-pointer">Donate</span></Link>
+            </nav>
+            <div className="text-sm text-background/70 md:text-right">
+              <p>Queen Ventures Community Development Association</p>
+              <p>EIN 33-2444800</p>
+              <p>8 The Green, Dover, DE 19901</p>
+              <a href="mailto:info@queenventures.org" className="hover:text-background">info@queenventures.org</a>
+              <p className="mt-4">© 2023-2026 Queen Ventures. All rights reserved.</p>
             </div>
           </div>
         </div>

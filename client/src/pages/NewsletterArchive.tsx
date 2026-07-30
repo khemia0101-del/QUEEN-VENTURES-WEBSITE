@@ -19,6 +19,7 @@ export default function NewsletterArchivePage() {
         title="Newsletter Archive - Queen Ventures"
         description="Read our latest newsletters about AI automation, cloud computing, cybersecurity, and technology career development. Stay informed about Mission Forward program insights and industry trends."
         keywords="AI automation newsletter, cloud computing insights, cybersecurity updates, tech career development, Mission Forward news, nonprofit technology training"
+        canonical="https://queenventures.org/newsletter"
       />
 
       {/* Navigation */}

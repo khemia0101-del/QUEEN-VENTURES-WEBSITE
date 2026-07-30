@@ -2,10 +2,16 @@ import { MissionForwardApplicationForm } from "@/components/MissionForwardApplic
 import { APP_LOGO } from "@/const";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
+import { SEO } from "@/components/SEO";
 
 export default function MissionForwardApplyPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 to-secondary/5">
+      <SEO
+        title="Apply to Mission Forward | Queen Ventures"
+        description="Apply for Queen Ventures' Mission Forward pathway for aging-out foster youth and veterans seeking housing stability, financial capability, and applied technology career training."
+        canonical="https://queenventures.org/mission-forward/apply"
+      />
       {/* Navigation */}
       <nav className="border-b border-border bg-background/80 backdrop-blur-md">
         <div className="container">
